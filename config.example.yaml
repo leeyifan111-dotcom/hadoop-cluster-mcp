@@ -1,0 +1,61 @@
+# Hadoop Cluster MCP Server Configuration
+# Copy this file to config.yaml and fill in your cluster details.
+
+# Default node for commands when no node is specified
+default_node: "master"
+
+# Kafka bootstrap server address
+kafka_bootstrap: "kafka-broker1:9092"
+
+# YARN ResourceManager host (for REST API calls)
+yarn_rm_host: "master"
+
+# Cluster node definitions
+# Each cluster is a logical group; all nodes are accessible by name.
+clusters:
+  - name: "production"
+    description: "Production Hadoop cluster"
+    nodes:
+      # --- Master nodes ---
+      - name: master
+        host: "192.168.1.10"       # IP or hostname
+        user: "hadoop"             # SSH username
+        password: "your-password"  # Option 1: password auth
+        # key_file: "~/.ssh/id_rsa"  # Option 2: key-based auth (recommended)
+        # port: 22                   # SSH port (default: 22)
+
+      - name: master-standby
+        host: "192.168.1.11"
+        user: "hadoop"
+        password: "your-password"
+
+      # --- Worker nodes ---
+      - name: worker1
+        host: "192.168.1.21"
+        user: "hadoop"
+        password: "your-password"
+
+      - name: worker2
+        host: "192.168.1.22"
+        user: "hadoop"
+        password: "your-password"
+
+      - name: worker3
+        host: "192.168.1.23"
+        user: "hadoop"
+        password: "your-password"
+
+      # Add more nodes as needed...
+      # - name: worker4
+      #   host: "192.168.1.24"
+      #   user: "hadoop"
+      #   key_file: "~/.ssh/id_rsa"
+
+  # Optional: add more clusters
+  # - name: "staging"
+  #   description: "Staging cluster"
+  #   nodes:
+  #     - name: staging-master
+  #       host: "10.0.1.10"
+  #       user: "hadoop"
+  #       key_file: "~/.ssh/staging_key"

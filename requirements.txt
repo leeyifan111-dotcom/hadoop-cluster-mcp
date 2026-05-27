@@ -1,0 +1,4 @@
+mcp[cli]
+paramiko
+anyio
+pyyaml
